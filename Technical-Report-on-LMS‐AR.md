@@ -146,5 +146,13 @@ Workload   Name | perf_read_bw(MiB/s) | perf_write_bw(MiB/s) | Sum BW(MiB/s) | C
 
 </html>
 
+#### The Workload characteristics are plotted on histogram for easy visuallization (in both log and linear scales for memory bandwidth )
+
+
+<img width="1000" height="2500" alt="spec_cpu2017_bw_dual_scale" src="https://github.com/user-attachments/assets/8a05ca78-37b2-4ca4-bdf7-d42cef03e62a" />
+
+
+
+
 
 
