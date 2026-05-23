@@ -59,8 +59,10 @@ The weight vector is initialized to a small value and updated at the end of each
 where η is the learning rate. To reduce sensitivity to the choice of η, a normalized variant of Equation (6) is adopted,in which the step size is scaled by the energy of the input vector.
 
 ### C. Regulator
+The regulation-estimation scheme is described in **Algorithm1**. At every regulation interval, the master core determines the regulated core's consumed read and write bandwidths $B_c^r$ and $B_c^w$ and appends them to per-core circular history buffers $H_c^r$ and $H_c^w$, respectively. The LMS predictor is then invoked per core and per traffic class(i.e, reads and writes separately), yielding $B_c^r$ and $B_c^w$ from the weight vectors $W_c^r$ and $W_c^w$. If $B_c^{total} = B_c^r + B_c^w$ fits within the per-core ceiling $B_c^{\max}$, the full predicted amounts are allocated; otherwise, the ceiling is split proportionally, with any surplus returned to a global pool $B_{pool}$ available to other cores. The allocations are programmed into the PMU period registers, counters are restarted, and the core is un-throttled. At the end of the interval, per-class prediction errors update $W_c^r$ and $W_c^w$ via the LMS rule described in Section III. A.
 
-    **TODO**: mention that the significance of per core  BW limit B_c^{max} and how it is derived .
+The per-core ceiling $B_c^{\max}$ is the maximum bandwidth a CPU core is allowed to consume by the regulator. This is stically allocated number which can be decided after performing a sustainable bandwidth assesment for a specific hardware platform. 
+
 <img width="376" height="637" alt="image" src="https://github.com/user-attachments/assets/9a7bf365-fc6c-41bb-b51c-5ba289ac9f84" />
 
 ### D. Stalling the core
