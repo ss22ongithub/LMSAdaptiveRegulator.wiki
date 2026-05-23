@@ -1,3 +1,24 @@
+## Introduction
+The problem of providing temporal isolation in embedded systems with shared DRAM as one of the contention points has been studied from both hardware [1] and software [2] design perspectives. Shared DRAM contention undermines timing predictability in multi-core platforms. When multiple cores simultaneously access shared memory, they compete for DRAM banks, row buffers, and memory controller bandwidth, creating complex interference patterns where a memory request from one core can delay requests from other cores by orders of magnitude depending on bank conflicts, row buffer misses, and refresh cycles.
+## Motivation 
+The out-of-core approach used in Mempol [3] requires a separate processing element (on board micro-controller) with its own SRAM to operate. This element controls the bandwidth consumed by the other CPU cores called the regulated cores via on board debug interfaces. In off-the-shelf platforms, we do not have this option, and the regulator module has to execute as part of the master core (Core-0).This also causes the master core to generate its own memory
+transactions, which is a potential source of interference. In this work, we proceed with the premise that if the cores on the system are operated close to the sustainable bandwidth [4] while processing the workloads in such a way that the workload requirements are satisfied, then the workload would
+experience only a very minimal interference.
+
+In order to validate the premise, we consider two bench￾marks from SPEC2017 as the workload (one foreground (FG) task and one background (BG) task), which are executed on the cores in an isolated manner. The benchmarks were profiled a priori measuring their memory bandwidth consumption to understand if they are memory heavy in execution. We use the metric instructions-per-cycle(IPC) via the perf tool to compare the performance. The BG benchmark is memory heavy in comparison to the FG benchmark, and hence it depicts lower IPC. When the workloads are co-scheduled on different cores (without any regulation), we observe that the workloads suffer a drop in the IPC (instruction-per-cycle) values, as shown in Fig. 1. Subsequently, we ensure the cores are allocated certain predefined budget of memory bandwidth for a certain interval and replenished every cycle. This is done by making use of the
+performance monitoring counters (PMC).The core is throttled if it exhausts the budget within the period T. By statically allocating certain fixed bandwidth budget among the cores and throttling the cores on exhaustion we find that the workloads performed better, which is indicated by the higher IPC values (solid lines in Fig. 1) compared to the earlier scenario where workloads where allowed to run without any regulation or throttling (dotted lines in Fig. 1). The primary reason for this behavior is that the workloads experiences a contention at the DRAM. A simple static allocation and throttling of cores reduces the possibilities of experiencing such contention at the DRAM controller. We make the following contributions in this
+work:
+We propose a novel kernel space memory bandwidth  regulation mechanism LMS-AR: LMS Prediction-based Adaptive Regulator, which can periodically estimate the memory bandwidth requirement of the workloads running, by using an adaptive filtering technique.
+1. We implement a scheme to regulate the memory band￾width allocation, outside of the cores as a loadable Linux
+kernel module and deploy it on COTS hardware. 
+2. We implement a scheme to regulate the memory band￾width allocation, outside of the cores as a loadable Linux
+kernel module and deploy it on COTS hardware.
+3. We execute various types of workloads using SPEC2017 to evaluate the performance of the regulation scheme.
+
+<img width="644" height="405" alt="image" src="https://github.com/user-attachments/assets/d52586d6-76cb-44d9-b466-929eeeb3be24" />
+
+
+
 ### Section C. Sustainable Bandwidth Assessment
 Sustainable bandwidth is the bandwidth the memory controller of a DRAM withstands without resulting in over saturation Determining the sustainable bandwidth of the system is a significant step setting the limits of how much memory bandwidth a core or a set of cores can utilize in the system without leading to interference. In this context, we reuse publicly available _Bench_ tool to perform,  sustainable bandwidth measurements for our platform. Based on the measurement we fix the sustainable bandwidth at $B_{sustain}^r = 6000 MB/s$ for reads and $B_{sustain}^w = 4000 MB/s$ for writes on our setup. This Techinical report provides further details on the assessment.
 
