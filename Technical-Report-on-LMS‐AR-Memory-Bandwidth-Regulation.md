@@ -360,4 +360,111 @@ n this paper, we presented LMS-AR, a Linux kernel module for adaptive resource r
 It employs model-based control with real-time performance monitoring to dynamically adjust resource allocation based on workload characteristics. Experimental results demonstrate that LMS-AR improves average-case performance for real-time tasks co-executing with best-effort workloads. These have
 shown to improve the performance of most of the low, medium and high intensity workloads. However, we will explore the efficiency of learning based prediction models in future work along with extending the framework to support heterogeneous computing platforms.
 
+## REFERENCES
+[1] B. Akesson, K. Goossens, and M. Ringhofer, “Predator: a predictable
+sdram memory controller,” in Proceedings of the 5th IEEE/ACM
+International Conference on Hardware/Software Codesign and System
+Synthesis, ser. CODES+ISSS ’07. New York, NY, USA: Association
+for Computing Machinery, 2007, p. 251–256. [Online]. Available:
+https://doi.org/10.1145/1289816.1289877
 
+[2] “Memguard: Memory bandwidth reservation system for efficient perfor-
+mance isolation in multi-core platforms,” in Real-Time Technology and
+Applications - Proceedings, 2013.
+
+[3] A. Zuepke, A. Bastoni, W. Chen, M. Caccamo, and R. Mancuso,
+“Mempol: polling-based microsecond-scale per-core memory bandwidth
+regulation,” Real-Time Systems, vol. 60, pp. 369–412, 9 2024.
+
+[4] P. Sohal, R. Tabish, U. Drepper, and R. Mancuso, “E-warp: A system-
+wide framework for memory bandwidth profiling and management,” in
+2020 IEEE Real-Time Systems Symposium (RTSS), 2020, pp. 345–357.
+
+[5] B. Widrow, M. A. Lehr, F. Beaufays, E. A. Wan, and M. Bilello,
+“Learning algorithms for adaptive processing and control,” IEEE
+International Conference on Neural Networks, pp. 1–8 vol.1, 1993.
+[Online]. Available: https://api.semanticscholar.org/CorpusID:17246524
+
+[6] The Linux Kernel Project. (2026) Floating point api. [Online];
+Accessed: March 19, 2026. [Online]. Available: https://docs.kernel.org/
+core-api/floating-point.html
+
+[7] Intel, “Intel intel® 64 and ia-32 architectures software developer’s
+manual.” [Online]. Available: https://www.intel.com/content/dam/
+develop/external/us/en/documents/335592-sdm-vol-4.pdf
+
+[8] “Open suse documentation,” [Online]; Accessed: May 19, 2026.
+[Online]. Available: https://documentation.suse.com/sle-rt/15-SP6/html/
+SLE-RT-all/cha-shielding-cpuset.html
+
+[9] Technical report on lms-ar memory bandwidth reg-
+ulator. [Online]; Accessed: May 19, 2026. [On-
+line]. Available: https://github.com/ss22ongithub/AdaptiveRegulator/
+wiki/Technical-Report-on-LMS%E2%80%90AR
+
+[10] T. Lugo, S. Lozano, J. Fernandez, and J. Carretero, “A survey of tech-
+niques for reducing interference in real-time applications on multicore
+platforms,” IEEE Access, vol. 10, pp. 21 853–21 882, 2022.
+
+[11] M. Zini, G. Cicero, D. Casini, and A. Biondi, “Profiling and controlling
+i/o-related memory contention in cots heterogeneous platforms,” Soft-
+ware: Practice and Experience, vol. 52, no. 5, pp. 1095–1113, 2022.
+
+[12] F. Farshchi, Q. Huang, and H. Yun, “Bru: Bandwidth regulation unit for
+real-time multicore processors,” in 2020 IEEE Real-Time and Embedded
+Technology and Applications Symposium (RTAS), 2020, pp. 364–375.
+[13] I. Izhbirdeev, D. Hoornaert, W. Chen, A. Zuepke, Y. Hammad, M. Cac-
+camo, and R. Mancuso, “Coherence-aided memory bandwidth regula-
+tion,” in 2024 IEEE Real-Time Systems Symposium (RTSS), 2024, pp.
+322–335.
+
+[14] R. Mirosanlou, M. Hassan, and R. Pellizzoni, “Duomc: Tight dram
+latency bounds with shared banks and near-cots performance,” in
+Proceedings of the International Symposium on Memory Systems, ser.
+MEMSYS ’21. New York, NY, USA: Association for Computing
+Machinery, 2022.
+
+[15] F. Hebbache, M. Jan, F. Brandner, and L. Pautet, “Shedding the shackles
+of time-division multiplexing,” in 2018 IEEE Real-Time Systems Sym-
+posium (RTSS), 2018, pp. 456–468.
+
+[16] R. Mirosanlou, M. Hassan, and R. Pellizzoni, “Drambulism: Balancing
+performance and predictability through dynamic pipelining,” in 2020
+IEEE Real-Time and Embedded Technology and Applications Sympo-
+sium (RTAS), 2020, pp. 82–94.
+
+[17] Y. Li, B. Akesson, and K. Goossens, “Architecture and analysis
+of a dynamically-scheduled real-time memory controller,” Real-Time
+Systems, vol. 52, no. 5, pp. 675–729, 2016. [Online]. Available:
+https://doi.org/10.1007/s11241-015-9235-y
+
+[18] H. Kim, D. Broman, E. A. Lee, M. Zimmer, A. Shrivastava, and
+J. Oh, “A predictable and command-level priority-based dram controller
+for mixed-criticality systems,” in 21st IEEE Real-Time and Embedded
+Technology and Applications Symposium, 2015, pp. 317–326.
+
+[19] M. Zini, D. Casini, and A. Biondi, “Analyzing arm’s mpam from the
+perspective of time predictability,” IEEE Transactions on Computers,
+vol. 72, no. 1, pp. 168–182, 2023.
+
+[20] H. Yun, G. Yao, R. Pellizzoni, M. Caccamo, and L. Sha, “Memory
+bandwidth management for efficient performance isolation in multi-core
+platforms,” IEEE Transactions on Computers, vol. 65, no. 2, pp. 562–
+576, 2016.
+
+[21] M. A. Awan, K. Bletsas, P. F. Souto, B. Akesson, and E. Tovar, “Mixed-
+criticality scheduling with dynamic memory bandwidth regulation,” in
+2018 IEEE 24th International Conference on Embedded and Real-Time
+Computing Systems and Applications (RTCSA), 2018, pp. 111–117.
+
+[22] G. Yao, H. Yun, Z. P. Wu, R. Pellizzoni, M. Caccamo, and L. Sha,
+“Schedulability analysis for memory bandwidth regulated multicore real-
+time systems,” IEEE Transactions on Computers, vol. 65, no. 2, pp.
+601–614, 2016.
+
+[23] A. Saeed, D. Dasari, D. Ziegenbein, V. Rajasekaran, F. Rehm,
+M. Pressler, A. Hamann, D. Mueller-Gritschneder, A. Gerstlauer, and
+U. Schlichtmann, “Memory utilization-based dynamic bandwidth regu-
+lation for temporal isolation in multi-cores,” in 2022 IEEE 28th Real-
+Time and Embedded Technology and Applications Symposium (RTAS),
+2022
