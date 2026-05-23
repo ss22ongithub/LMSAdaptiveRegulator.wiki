@@ -1,3 +1,6 @@
+This Technical Report on LM-AR regulation scheme is intended for providing additional information.
+
+
 ## I. INTRODUCTION
 The problem of providing temporal isolation in embedded systems with shared DRAM as one of the contention points has been studied from both hardware [1] and software [2] design perspectives. Shared DRAM contention undermines timing predictability in multi-core platforms. When multiple cores simultaneously access shared memory, they compete for DRAM banks, row buffers, and memory controller bandwidth, creating complex interference patterns where a memory request from one core can delay requests from other cores by orders of magnitude depending on bank conflicts, row buffer misses, and refresh cycles.
 
