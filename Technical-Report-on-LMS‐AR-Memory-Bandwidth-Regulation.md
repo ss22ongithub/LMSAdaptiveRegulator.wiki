@@ -1,6 +1,8 @@
-## Introduction
+## I. INTRODUCTION
 The problem of providing temporal isolation in embedded systems with shared DRAM as one of the contention points has been studied from both hardware [1] and software [2] design perspectives. Shared DRAM contention undermines timing predictability in multi-core platforms. When multiple cores simultaneously access shared memory, they compete for DRAM banks, row buffers, and memory controller bandwidth, creating complex interference patterns where a memory request from one core can delay requests from other cores by orders of magnitude depending on bank conflicts, row buffer misses, and refresh cycles.
-## Motivation 
+
+
+## II. MOTIVATION 
 The out-of-core approach used in Mempol [3] requires a separate processing element (on board micro-controller) with its own SRAM to operate. This element controls the bandwidth consumed by the other CPU cores called the regulated cores via on board debug interfaces. In off-the-shelf platforms, we do not have this option, and the regulator module has to execute as part of the master core (Core-0).This also causes the master core to generate its own memory
 transactions, which is a potential source of interference. In this work, we proceed with the premise that if the cores on the system are operated close to the sustainable bandwidth [4] while processing the workloads in such a way that the workload requirements are satisfied, then the workload would
 experience only a very minimal interference.
@@ -350,7 +352,7 @@ the error between predicted and observed resource demand in real time, enabling 
 as the regulated cores and the platform lacks vendor-specific debug interface. However, the design enables exploring sophisticated prediction models with little impact on regulation performance.
 
 
-## SECTION VI : CONCLUSION 
+## VI : CONCLUSION 
 
 n this paper, we presented LMS-AR, a Linux kernel module for adaptive resource regulation on multicore platforms.
 It employs model-based control with real-time performance monitoring to dynamically adjust resource allocation based on workload characteristics. Experimental results demonstrate that LMS-AR improves average-case performance for real-time tasks co-executing with best-effort workloads. These have
