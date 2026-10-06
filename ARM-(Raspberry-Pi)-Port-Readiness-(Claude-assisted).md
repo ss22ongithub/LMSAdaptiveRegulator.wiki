@@ -1,10 +1,9 @@
 
-
 **Repository scanned:** https://github.com/ss22ongithub/LMSAdaptiveRegulator/tree/main
 **Target:** Raspberry Pi, kernel 6.18.55, cross-compiled with `aarch64-linux-gnu-gcc`
 **Scope:** Static review of module source for x86-specific / non-portable constructs that will block or risk an aarch64 build. This report does **not** modify any files — it is an assessment only.
 
-**Important caveat:** This review was done against the cloned repository only. I do not have filesystem access to `~/Workspace/rpi-workspace/rpi-linux` on your machine, so anything that depends on the exact kernel 6.18.55 headers/API surface is flagged separately as "needs verification on your tree" rather than asserted as fact.
+**Important caveat:** This review was done against the cloned repository only by Claude. It does not have filesystem access to rpi-linux kernel source, so anything that depends on the exact kernel 6.18.55 headers/API surface is flagged separately as "needs verification on the tree" rather than asserted as fact.
 
 ---
 
